@@ -54,7 +54,10 @@ public class TaskFlowDbContext : DbContext
         {
             entity.HasKey(up => up.UserId);
 
-            entity.Property(up => up.Name)
+            entity.Property(up => up.FirstName)
+                  .IsRequired();
+
+            entity.Property(up => up.LastName)
                   .IsRequired();
 
             entity.Property(up => up.Email)
