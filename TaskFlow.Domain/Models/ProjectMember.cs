@@ -1,0 +1,12 @@
+﻿namespace TaskFlow.Domain.Models;
+
+public class ProjectMember
+{
+    public required string Id { get; set; }
+
+    public required string ProjectId { get; set; }
+
+    public required string UserId { get; set; }
+
+    public required string JobRole { get; set; }
+}
