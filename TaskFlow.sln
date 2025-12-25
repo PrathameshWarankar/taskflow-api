@@ -3,13 +3,13 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.14.36518.9
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskFlow.API", "TaskFlow\TaskFlow.API.csproj", "{FA6A0749-F7E3-40E5-B970-5F64A4EFCAE5}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskFlow.Application", "TaskFlow.Application\TaskFlow.Application.csproj", "{CB39A2D0-F822-4A2F-A3A2-53E5586F4370}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskFlow.Domain", "TaskFlow.Domain\TaskFlow.Domain.csproj", "{26CAC96E-AF7B-4B5D-BD1D-FE22D691D3E6}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskFlow.Infrastructure", "TaskFlow.Infrastructure\TaskFlow.Infrastructure.csproj", "{03F623C1-C3F6-4DCC-A126-94F81BE3AB70}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskFlow.API", "TaskFlow.API\TaskFlow.API.csproj", "{4C753D5C-3AA6-F1F7-8255-441A26A66145}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -17,10 +17,6 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{FA6A0749-F7E3-40E5-B970-5F64A4EFCAE5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{FA6A0749-F7E3-40E5-B970-5F64A4EFCAE5}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{FA6A0749-F7E3-40E5-B970-5F64A4EFCAE5}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{FA6A0749-F7E3-40E5-B970-5F64A4EFCAE5}.Release|Any CPU.Build.0 = Release|Any CPU
 		{CB39A2D0-F822-4A2F-A3A2-53E5586F4370}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{CB39A2D0-F822-4A2F-A3A2-53E5586F4370}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{CB39A2D0-F822-4A2F-A3A2-53E5586F4370}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -33,6 +29,10 @@ Global
 		{03F623C1-C3F6-4DCC-A126-94F81BE3AB70}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{03F623C1-C3F6-4DCC-A126-94F81BE3AB70}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{03F623C1-C3F6-4DCC-A126-94F81BE3AB70}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4C753D5C-3AA6-F1F7-8255-441A26A66145}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4C753D5C-3AA6-F1F7-8255-441A26A66145}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4C753D5C-3AA6-F1F7-8255-441A26A66145}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4C753D5C-3AA6-F1F7-8255-441A26A66145}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
