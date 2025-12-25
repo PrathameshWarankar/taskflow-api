@@ -1,11 +1,14 @@
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using TaskFlow.Application.Interfaces;
+using TaskFlow.Application.Services;
 using TaskFlow.Infrastructure.Data;
 using TaskFlow.Infrastructure.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+builder.Services.AddMemoryCache();
 builder.Services.AddSingleton<AzureSqlTokenProvider>();
 builder.Services.AddDbContext<TaskFlowDbContext>((serviceProvider, options) =>
 {
@@ -20,6 +23,8 @@ builder.Services.AddDbContext<TaskFlowDbContext>((serviceProvider, options) =>
     options.UseSqlServer(conn, sqlOptions =>
         sqlOptions.EnableRetryOnFailure(5, TimeSpan.FromSeconds(10), null));
 });
+
+builder.Services.AddScoped<IDashboardService, DashboardService>();
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
