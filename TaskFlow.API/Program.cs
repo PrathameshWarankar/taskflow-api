@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using TaskFlow.Application.Interfaces;
@@ -29,6 +30,36 @@ builder.Services.AddScoped<IDashboardService, DashboardService>();
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        var tenantId = builder.Configuration["AzureAd:TenantId"];
+        var audience = builder.Configuration["AzureAd:Audience"];
+
+        options.Authority = $"https://login.microsoftonline.com/{tenantId}";
+
+        options.TokenValidationParameters = new Microsoft.IdentityModel.Tokens.TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidIssuers = new[]
+            {
+                $"https://sts.windows.net/{tenantId}/",                      // v1 tokens
+                $"https://login.microsoftonline.com/{tenantId}/v2.0"        // v2 tokens
+            },
+
+            ValidateAudience = true,
+            ValidAudiences = new[]
+            {
+                audience,
+                builder.Configuration["AzureAd:ClientId"]
+            },
+
+            ValidateLifetime = true
+        };
+    });
+
 
 var app = builder.Build();
 
