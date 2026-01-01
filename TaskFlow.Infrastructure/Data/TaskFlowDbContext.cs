@@ -40,8 +40,7 @@ public class TaskFlowDbContext : DbContext
         {
             entity.HasKey(u => u.Id);
 
-            entity.HasIndex(u => u.UserId)
-                  .IsUnique();
+            entity.HasAlternateKey(u => u.UserId);
 
             entity.HasOne<Organization>()
                   .WithMany()
@@ -66,6 +65,7 @@ public class TaskFlowDbContext : DbContext
             entity.HasOne<User>()
                   .WithOne()
                   .HasForeignKey<UserProfile>(up => up.UserId)
+                  .HasPrincipalKey<User>(u => u.UserId)
                   .OnDelete(DeleteBehavior.Cascade);
         });
 
@@ -79,6 +79,7 @@ public class TaskFlowDbContext : DbContext
             entity.HasOne<User>()
                   .WithOne()
                   .HasForeignKey<UserRole>(ur => ur.UserId)
+                  .HasPrincipalKey<User>(u => u.UserId)
                   .OnDelete(DeleteBehavior.Cascade);
         });
 

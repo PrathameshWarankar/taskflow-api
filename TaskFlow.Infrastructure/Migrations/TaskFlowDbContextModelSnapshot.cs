@@ -106,9 +106,6 @@ namespace TaskFlow.Infrastructure.Migrations
 
                     b.HasIndex("TenantId");
 
-                    b.HasIndex("UserId")
-                        .IsUnique();
-
                     b.ToTable("Users");
                 });
 
@@ -188,6 +185,7 @@ namespace TaskFlow.Infrastructure.Migrations
                     b.HasOne("TaskFlow.Domain.Models.User", null)
                         .WithOne()
                         .HasForeignKey("TaskFlow.Domain.Models.UserProfile", "UserId")
+                        .HasPrincipalKey("TaskFlow.Domain.Models.User", "UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
@@ -197,6 +195,7 @@ namespace TaskFlow.Infrastructure.Migrations
                     b.HasOne("TaskFlow.Domain.Models.User", null)
                         .WithOne()
                         .HasForeignKey("TaskFlow.Domain.Models.UserRole", "UserId")
+                        .HasPrincipalKey("TaskFlow.Domain.Models.User", "UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
