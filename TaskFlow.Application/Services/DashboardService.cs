@@ -16,17 +16,25 @@ public class DashboardService : IDashboardService
 
     public async Task AddUserIfNotExistsAsync(string? objectId, string? firstName, string? lastName, string? email, string? tenantId, string? role)
     {
-        var existingUser = _context.Users.FirstOrDefault(u => u.UserId == objectId);
-
-        if (existingUser == null)
+        try
         {
-            AddDataToUserTable(objectId!, tenantId!);
+            var existingUser = _context.Users.FirstOrDefault(u => u.UserId == objectId);
 
-            AddDataToUserProfileTable(objectId!, firstName!, lastName!, email!);
+            if (existingUser == null)
+            {
+                AddDataToUserTable(objectId!, tenantId!);
 
-            AddDataToUserRoleTable(objectId!, role!);
+                AddDataToUserProfileTable(objectId!, firstName!, lastName!, email!);
 
-            await _context.SaveChangesAsync();
+                AddDataToUserRoleTable(objectId!, role!);
+
+                await _context.SaveChangesAsync();
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"An error occurred while adding user: {ex.Message}");
+            throw; // Re-throw the exception after logging it
         }
     }
 
