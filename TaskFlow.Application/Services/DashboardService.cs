@@ -1,5 +1,4 @@
-﻿using System.Security.Claims;
-using TaskFlow.Application.Interfaces;
+﻿using TaskFlow.Application.Interfaces;
 using TaskFlow.Domain.Models;
 using TaskFlow.Infrastructure.Data;
 
@@ -14,7 +13,13 @@ public class DashboardService : IDashboardService
         _context = context;
     }
 
-    public async Task AddUserIfNotExistsAsync(string? objectId, string? firstName, string? lastName, string? email, string? tenantId, string? role)
+    public async Task AddUserIfNotExistsAsync(
+        string? objectId, 
+        string? firstName,
+        string? lastName, 
+        string? email, 
+        string? tenantId, 
+        string? role)
     {
         try
         {
@@ -50,7 +55,11 @@ public class DashboardService : IDashboardService
         _context.Users.Add(newUser);
     }
 
-    public void AddDataToUserProfileTable(string userId, string fname, string lname, string email)
+    public void AddDataToUserProfileTable(
+        string userId,
+        string fname, 
+        string lname, 
+        string email)
     {
         var newUserProfile = new UserProfile
         {
