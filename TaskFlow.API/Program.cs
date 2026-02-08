@@ -25,7 +25,8 @@ builder.Services.AddDbContext<TaskFlowDbContext>((serviceProvider, options) =>
         sqlOptions.EnableRetryOnFailure(5, TimeSpan.FromSeconds(10), null));
 });
 
-builder.Services.AddScoped<IDashboardService, DashboardService>();
+builder.Services.AddScoped<ILoginService, LoginService>();
+builder.Services.AddScoped<IBoardService, BoardService>();
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();

@@ -4,11 +4,11 @@ using TaskFlow.Infrastructure.Data;
 
 namespace TaskFlow.Application.Services;
 
-public class DashboardService : IDashboardService
+public class LoginService : ILoginService
 {
     private readonly TaskFlowDbContext _context;
 
-    public DashboardService(TaskFlowDbContext context)
+    public LoginService(TaskFlowDbContext context)
     {
         _context = context;
     }

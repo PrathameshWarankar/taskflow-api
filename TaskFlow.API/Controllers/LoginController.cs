@@ -8,17 +8,17 @@ namespace TaskFlow.API.Controllers;
 [Route("api/[controller]")]
 [ApiController]
 [Authorize]
-public class DashboardController : ControllerBase
+public class LoginController : ControllerBase
 {
-    private readonly IDashboardService _dashboardService;
+    private readonly ILoginService _loginService;
 
-    public DashboardController(IDashboardService dashboardService)
+    public LoginController(ILoginService loginService)
     {
-        _dashboardService = dashboardService;
+        _loginService = loginService;
     }
 
     [HttpPost("AddUserDetailsIfNotExists")]
-    public async Task<UserExistsResponse> AddUserDetailsIfNotExists()
+    public async Task<TaskFlowResponse> AddUserDetailsIfNotExists()
     {
         try
         {
@@ -31,19 +31,18 @@ public class DashboardController : ControllerBase
             var tenantId = User.FindFirst("http://schemas.microsoft.com/identity/claims/tenantid")?.Value;
             var role = User.FindFirst("http://schemas.microsoft.com/ws/2008/06/identity/claims/role")?.Value;
 
-            await _dashboardService.AddUserIfNotExistsAsync(objectId, firstName, lastName, email, tenantId, role);
+            await _loginService.AddUserIfNotExistsAsync(objectId, firstName, lastName, email, tenantId, role);
 
-            return new UserExistsResponse
+            return new TaskFlowResponse
             {
                 IsSuccess = true,
-                Role = role ?? string.Empty
             };
         }
         catch (Exception ex)
         {
             Console.WriteLine($"An error occurred in AddUserDetailsIfNotExists: {ex.Message}");
             
-            return new UserExistsResponse
+            return new TaskFlowResponse
             {
                 IsSuccess = false,
                 Message = "An error occurred while processing the request. " + ex.Message
