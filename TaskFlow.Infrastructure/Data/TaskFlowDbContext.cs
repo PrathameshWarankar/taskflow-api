@@ -1,9 +1,5 @@
-﻿using Microsoft.Data.SqlClient;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
-using System;
+﻿using Microsoft.EntityFrameworkCore;
 using TaskFlow.Domain.Models;
-using TaskFlow.Infrastructure.Services;
 
 namespace TaskFlow.Infrastructure.Data;
 
@@ -20,6 +16,7 @@ public class TaskFlowDbContext : DbContext
     public DbSet<UserRole> UserRoles { get; set; }
     public DbSet<Project> Projects { get; set; }
     public DbSet<ProjectMember> ProjectMembers { get; set; }
+    public DbSet<TeamRole> TeamRoles { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

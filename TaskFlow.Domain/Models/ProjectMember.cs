@@ -8,5 +8,5 @@ public class ProjectMember
 
     public required string UserId { get; set; }
 
-    public required string JobRole { get; set; }
+    public required string TeamRole { get; set; }
 }

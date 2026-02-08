@@ -33,4 +33,26 @@ public class BoardService : IBoardService
             throw; 
         }
     }
+
+    public async Task AddTeamRole(string teamRole, string tenantId)
+    {
+        try
+        {
+            var newTeamRole = new TeamRole
+            {
+                Id = Guid.NewGuid().ToString(),
+                Role = teamRole,
+                TenantId = tenantId
+            };
+
+            _context.TeamRoles.Add(newTeamRole);
+            await _context.SaveChangesAsync();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"An error occurred while adding team role: {ex.Message}");
+            throw;
+        }
+    }
+
 }
