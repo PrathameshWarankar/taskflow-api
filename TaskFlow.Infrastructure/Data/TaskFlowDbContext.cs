@@ -106,6 +106,7 @@ public class TaskFlowDbContext : DbContext
             entity.HasOne<User>()
                   .WithMany()
                   .HasForeignKey(pm => pm.UserId)
+                  .HasPrincipalKey(u => u.UserId)
                   .OnDelete(DeleteBehavior.Cascade);
 
             entity.HasIndex(pm => new { pm.ProjectId, pm.UserId })

@@ -1,4 +1,6 @@
-﻿using TaskFlow.Application.Interfaces;
+﻿using Microsoft.EntityFrameworkCore;
+using System.Text.RegularExpressions;
+using TaskFlow.Application.Interfaces;
 using TaskFlow.Domain.Models;
 using TaskFlow.Infrastructure.Data;
 
@@ -30,7 +32,7 @@ public class BoardService : IBoardService
         catch (Exception ex)
         {
             Console.WriteLine($"An error occurred while adding project: {ex.Message}");
-            throw; 
+            throw;
         }
     }
 
@@ -55,4 +57,117 @@ public class BoardService : IBoardService
         }
     }
 
+    public async Task UpsertMemberDetails(ManageMemberRequest request)
+    {
+        try 
+        { 
+            var userId = Regex.Match(request.UserName, @"\(([^)]+)\)").Groups[1].Value;
+            var projectId = Regex.Match(request.ProjectName, @"\(([^)]+)\)").Groups[1].Value;
+
+            var projectDetails = await _context.ProjectMembers.FirstOrDefaultAsync(p => p.ProjectId == projectId && p.UserId == userId);
+
+            if (projectDetails != null)
+            {
+                projectDetails.TeamRole = request.TeamRole;
+
+                _context.SaveChanges();
+            }
+            else
+            {
+                var newEntry = new ProjectMember
+                {
+                    Id = Guid.NewGuid().ToString(),
+                    UserId = userId,
+                    ProjectId = projectId,
+                    TeamRole = request.TeamRole
+                };
+
+                _context.ProjectMembers.Add(newEntry);
+                _context.SaveChanges();
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"An error occurred while upserting member details: {ex.Message}");
+            throw;
+        }
+    }
+
+    public async Task<GetApiResponse> AllUsers()
+    {
+        try
+        {
+            var getAllUsername = await _context.UserProfiles
+                                     .Select(u => u.FirstName + " " + u.LastName + " (" + u.UserId  + ")")
+                                     .ToListAsync();
+
+            return new GetApiResponse
+            {
+                Response = getAllUsername,
+                IsSuccess = true,
+                Message = "Users retrieved successfully."
+            };
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"An error occurred while retrieving users: {ex.Message}");
+            return new GetApiResponse
+            {
+                IsSuccess = false,
+                Message = "An error occurred while retrieving users."
+            };
+        }
+    }
+
+    public async Task<GetApiResponse> AllProjects()
+    {
+        try
+        {
+            var getAllProjects = await _context.Projects
+                                     .Select(u => u.Name + " (" + u.Id + ")")
+                                     .ToListAsync();
+
+            return new GetApiResponse
+            {
+                Response = getAllProjects,
+                IsSuccess = true,
+                Message = "Projects retrieved successfully."
+            };
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"An error occurred while retrieving projects: {ex.Message}");
+            return new GetApiResponse
+            {
+                IsSuccess = false,
+                Message = "An error occurred while retrieving projects."
+            };
+        }
+    }
+
+    public async Task<GetApiResponse> AllTeamRoles()
+    {
+        try
+        {
+            var getAllTeamRoles = await _context.TeamRoles
+                                     .Select(u => u.Role)
+                                     .ToListAsync();
+
+            return new GetApiResponse
+            {
+                Response = getAllTeamRoles,
+                IsSuccess = true,
+                Message = "Team roles retrieved successfully."
+            };
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"An error occurred while retrieving team roles: {ex.Message}");
+            return new GetApiResponse
+            {
+                IsSuccess = false,
+                Message = "An error occurred while retrieving team roles."
+            };
+        }
+    }
 }

@@ -68,4 +68,91 @@ public class BoardController : ControllerBase
             };
         }
     }
+
+    [HttpPut("ManageMembers")]
+    public async Task<TaskFlowResponse> ManageMembers([FromBody] ManageMemberRequest request)
+    {
+        try
+        {
+            await _boardService.UpsertMemberDetails(request);
+
+            return new TaskFlowResponse
+            {
+                IsSuccess = true,
+            };
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"An error occurred in ManageMembers: {ex.Message}");
+
+            return new TaskFlowResponse
+            {
+                IsSuccess = false,
+                Message = "An error occurred while processing the request. " + ex.Message
+            };
+        }
+    }
+
+    [HttpGet("AllUsers")]
+    public async Task<GetApiResponse> AllUsers()
+    {
+        try
+        {
+            var result = await _boardService.AllUsers();
+
+            return result;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"An error occurred in AllUsers: {ex.Message}");
+
+            return new GetApiResponse
+            {
+                IsSuccess = false,
+                Message = "An error occurred while processing the request. " + ex.Message
+            };
+        }
+    }
+
+    [HttpGet("AllProjects")]
+    public async Task<GetApiResponse> AllProjects()
+    {
+        try
+        {
+            var result = await _boardService.AllProjects();
+
+            return result;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"An error occurred in AllProjects: {ex.Message}");
+
+            return new GetApiResponse
+            {
+                IsSuccess = false,
+                Message = "An error occurred while processing the request. " + ex.Message
+            };
+        }
+    }
+
+    [HttpGet("AllTeamRoles")]
+    public async Task<GetApiResponse> AllTeamRoles()
+    {
+        try
+        {
+            var result = await _boardService.AllTeamRoles();
+
+            return result;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"An error occurred in AllTeamRoles: {ex.Message}");
+
+            return new GetApiResponse
+            {
+                IsSuccess = false,
+                Message = "An error occurred while processing the request. " + ex.Message
+            };
+        }
+    }
 }
