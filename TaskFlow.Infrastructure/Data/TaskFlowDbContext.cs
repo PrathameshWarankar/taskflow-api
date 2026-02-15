@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using TaskFlow.Domain.Models;
+using TaskFlow.Domain.Models.Entity;
+using Task = TaskFlow.Domain.Models.Entity.Task;
 
 namespace TaskFlow.Infrastructure.Data;
 
@@ -17,6 +18,7 @@ public class TaskFlowDbContext : DbContext
     public DbSet<Project> Projects { get; set; }
     public DbSet<ProjectMember> ProjectMembers { get; set; }
     public DbSet<TeamRole> TeamRoles { get; set; }
+    public DbSet<Task> Tasks { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -111,6 +113,30 @@ public class TaskFlowDbContext : DbContext
 
             entity.HasIndex(pm => new { pm.ProjectId, pm.UserId })
                   .IsUnique();
+        });
+
+        modelBuilder.Entity<Task>(entity =>
+        {
+            entity.HasKey(t => t.Id);
+
+            entity.Property(t => t.Status)
+                  .IsRequired()
+                  .HasConversion<string>();  
+
+            entity.Property(t => t.Priority)
+                  .IsRequired()
+                  .HasConversion<string>();
+
+            entity.HasOne<Project>()
+                  .WithMany()
+                  .HasForeignKey(t => t.ProjectId)
+                  .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne<UserProfile>()
+                  .WithMany()
+                  .HasForeignKey(t => t.AssigneeId)
+                  .HasPrincipalKey(up => up.UserId)
+                  .OnDelete(DeleteBehavior.Restrict);
         });
     }
 }

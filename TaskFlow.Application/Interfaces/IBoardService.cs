@@ -1,4 +1,5 @@
 ﻿using TaskFlow.Domain.Models;
+using Task = System.Threading.Tasks.Task;
 
 namespace TaskFlow.Application.Interfaces;
 
@@ -15,4 +16,6 @@ public interface IBoardService
     Task<GetApiResponse> AllProjects();
 
     Task<GetApiResponse> AllTeamRoles();
+
+    Task<FilterResponse> FilterResult(FilterRequest request);
 }

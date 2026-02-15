@@ -1,8 +1,11 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using System.Text.RegularExpressions;
 using TaskFlow.Application.Interfaces;
+using TaskFlow.Domain.Enums;
 using TaskFlow.Domain.Models;
+using TaskFlow.Domain.Models.Entity;
 using TaskFlow.Infrastructure.Data;
+using Task = System.Threading.Tasks.Task;
 
 namespace TaskFlow.Application.Services;
 
@@ -167,6 +170,35 @@ public class BoardService : IBoardService
             {
                 IsSuccess = false,
                 Message = "An error occurred while retrieving team roles."
+            };
+        }
+    }
+
+    public async Task<FilterResponse> FilterResult(FilterRequest request)
+    {
+        try
+        {
+            var result = await _context.Tasks.Where(
+                t => (string.IsNullOrEmpty(request.Project) || t.ProjectId == Regex.Match(request.Project, @"\(([^)]+)\)").Groups[1].Value) &&
+                     (string.IsNullOrEmpty(request.TeamRole) || t.TeamRole == request.TeamRole) &&
+                     (string.IsNullOrEmpty(request.Assignee) || t.AssigneeId == Regex.Match(request.Assignee, @"\(([^)]+)\)").Groups[1].Value) &&
+                     (string.IsNullOrEmpty(request.Status) || t.Status == Enum.Parse<Status>(request.Status))
+                ).ToListAsync();
+
+            return new FilterResponse
+            {
+                IsSuccess = true,
+                Message = "Tasks filtered successfully.",
+                Tasks = result
+            };
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"An error occurred while filtering tasks: {ex.Message}");
+            return new FilterResponse
+            {
+                IsSuccess = false,
+                Message = "An error occurred while filtering tasks."
             };
         }
     }

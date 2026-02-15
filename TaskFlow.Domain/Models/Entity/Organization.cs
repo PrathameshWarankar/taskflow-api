@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace TaskFlow.Domain.Models;
+namespace TaskFlow.Domain.Models.Entity;
 
 public class Organization
 {

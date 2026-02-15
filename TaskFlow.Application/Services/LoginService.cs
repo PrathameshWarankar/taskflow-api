@@ -1,6 +1,7 @@
 ﻿using TaskFlow.Application.Interfaces;
-using TaskFlow.Domain.Models;
+using TaskFlow.Domain.Models.Entity;
 using TaskFlow.Infrastructure.Data;
+using Task = System.Threading.Tasks.Task;
 
 namespace TaskFlow.Application.Services;
 

@@ -155,4 +155,39 @@ public class BoardController : ControllerBase
             };
         }
     }
+
+    [HttpGet("FilterValues")]
+    public async Task<IEnumerable<GetApiResponse>> GetFilterValues()
+    {
+        var projects = await AllProjects();
+        var teamRoles = await AllTeamRoles();
+        var assignees = await AllUsers();
+
+        return new List<GetApiResponse> { projects, teamRoles, assignees };
+    }
+
+    [HttpPost("FilterResult")]
+    public async Task<FilterResponse> FilterResult(FilterRequest filterRequest)
+    {
+        try
+        {
+            var result = await _boardService.FilterResult(filterRequest);
+
+            return new FilterResponse
+            {
+                IsSuccess = true,
+                Tasks = result.Tasks
+            };
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"An error occurred in FilterResult: {ex.Message}");
+
+            return new FilterResponse
+            {
+                IsSuccess = false,
+                Message = "An error occurred while processing the request. " + ex.Message,
+            };
+        }
+    }
 }
