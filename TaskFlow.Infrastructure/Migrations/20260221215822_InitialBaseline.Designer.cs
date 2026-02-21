@@ -11,8 +11,8 @@ using TaskFlow.Infrastructure.Data;
 namespace TaskFlow.Infrastructure.Migrations
 {
     [DbContext(typeof(TaskFlowDbContext))]
-    [Migration("20251225123621_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20260221215822_InitialBaseline")]
+    partial class InitialBaseline
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -24,7 +24,7 @@ namespace TaskFlow.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("TaskFlow.Domain.Models.Organization", b =>
+            modelBuilder.Entity("TaskFlow.Domain.Models.Entity.Organization", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("nvarchar(450)");
@@ -45,7 +45,7 @@ namespace TaskFlow.Infrastructure.Migrations
                     b.ToTable("Organizations");
                 });
 
-            modelBuilder.Entity("TaskFlow.Domain.Models.Project", b =>
+            modelBuilder.Entity("TaskFlow.Domain.Models.Entity.Project", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("nvarchar(450)");
@@ -65,18 +65,18 @@ namespace TaskFlow.Infrastructure.Migrations
                     b.ToTable("Projects");
                 });
 
-            modelBuilder.Entity("TaskFlow.Domain.Models.ProjectMember", b =>
+            modelBuilder.Entity("TaskFlow.Domain.Models.Entity.ProjectMember", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<string>("JobRole")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<string>("ProjectId")
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("TeamRole")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("UserId")
                         .IsRequired()
@@ -92,7 +92,25 @@ namespace TaskFlow.Infrastructure.Migrations
                     b.ToTable("ProjectMembers");
                 });
 
-            modelBuilder.Entity("TaskFlow.Domain.Models.User", b =>
+            modelBuilder.Entity("TaskFlow.Domain.Models.Entity.TeamRole", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("TenantId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("TeamRoles");
+                });
+
+            modelBuilder.Entity("TaskFlow.Domain.Models.Entity.User", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("nvarchar(450)");
@@ -109,13 +127,10 @@ namespace TaskFlow.Infrastructure.Migrations
 
                     b.HasIndex("TenantId");
 
-                    b.HasIndex("UserId")
-                        .IsUnique();
-
                     b.ToTable("Users");
                 });
 
-            modelBuilder.Entity("TaskFlow.Domain.Models.UserProfile", b =>
+            modelBuilder.Entity("TaskFlow.Domain.Models.Entity.UserProfile", b =>
                 {
                     b.Property<string>("UserId")
                         .HasColumnType("nvarchar(450)");
@@ -124,7 +139,11 @@ namespace TaskFlow.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Name")
+                    b.Property<string>("FirstName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LastName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -133,7 +152,7 @@ namespace TaskFlow.Infrastructure.Migrations
                     b.ToTable("UserProfiles");
                 });
 
-            modelBuilder.Entity("TaskFlow.Domain.Models.UserRole", b =>
+            modelBuilder.Entity("TaskFlow.Domain.Models.Entity.UserRole", b =>
                 {
                     b.Property<string>("UserId")
                         .HasColumnType("nvarchar(450)");
@@ -147,9 +166,9 @@ namespace TaskFlow.Infrastructure.Migrations
                     b.ToTable("UserRoles");
                 });
 
-            modelBuilder.Entity("TaskFlow.Domain.Models.Project", b =>
+            modelBuilder.Entity("TaskFlow.Domain.Models.Entity.Project", b =>
                 {
-                    b.HasOne("TaskFlow.Domain.Models.Organization", null)
+                    b.HasOne("TaskFlow.Domain.Models.Entity.Organization", null)
                         .WithMany()
                         .HasForeignKey("TenantId")
                         .HasPrincipalKey("TenantId")
@@ -157,24 +176,25 @@ namespace TaskFlow.Infrastructure.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("TaskFlow.Domain.Models.ProjectMember", b =>
+            modelBuilder.Entity("TaskFlow.Domain.Models.Entity.ProjectMember", b =>
                 {
-                    b.HasOne("TaskFlow.Domain.Models.Project", null)
+                    b.HasOne("TaskFlow.Domain.Models.Entity.Project", null)
                         .WithMany()
                         .HasForeignKey("ProjectId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("TaskFlow.Domain.Models.User", null)
+                    b.HasOne("TaskFlow.Domain.Models.Entity.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
+                        .HasPrincipalKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("TaskFlow.Domain.Models.User", b =>
+            modelBuilder.Entity("TaskFlow.Domain.Models.Entity.User", b =>
                 {
-                    b.HasOne("TaskFlow.Domain.Models.Organization", null)
+                    b.HasOne("TaskFlow.Domain.Models.Entity.Organization", null)
                         .WithMany()
                         .HasForeignKey("TenantId")
                         .HasPrincipalKey("TenantId")
@@ -182,20 +202,22 @@ namespace TaskFlow.Infrastructure.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("TaskFlow.Domain.Models.UserProfile", b =>
+            modelBuilder.Entity("TaskFlow.Domain.Models.Entity.UserProfile", b =>
                 {
-                    b.HasOne("TaskFlow.Domain.Models.User", null)
+                    b.HasOne("TaskFlow.Domain.Models.Entity.User", null)
                         .WithOne()
-                        .HasForeignKey("TaskFlow.Domain.Models.UserProfile", "UserId")
+                        .HasForeignKey("TaskFlow.Domain.Models.Entity.UserProfile", "UserId")
+                        .HasPrincipalKey("TaskFlow.Domain.Models.Entity.User", "UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("TaskFlow.Domain.Models.UserRole", b =>
+            modelBuilder.Entity("TaskFlow.Domain.Models.Entity.UserRole", b =>
                 {
-                    b.HasOne("TaskFlow.Domain.Models.User", null)
+                    b.HasOne("TaskFlow.Domain.Models.Entity.User", null)
                         .WithOne()
-                        .HasForeignKey("TaskFlow.Domain.Models.UserRole", "UserId")
+                        .HasForeignKey("TaskFlow.Domain.Models.Entity.UserRole", "UserId")
+                        .HasPrincipalKey("TaskFlow.Domain.Models.Entity.User", "UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

@@ -4,7 +4,9 @@ namespace TaskFlow.Domain.Models.Entity;
 
 public class Task
 {
-    public string Id { get; init; }
+    public int Id { get; init; }
+
+    public string TaskCode { get; private set; }
 
     public string Title { get; private set; }
 
@@ -39,7 +41,6 @@ public class Task
         if (string.IsNullOrWhiteSpace(projectId))
             throw new ArgumentException("Project is required.");
 
-        Id = id;
         Title = title;
         AssigneeId = assigneeId;
         ProjectId = projectId;
@@ -135,5 +136,16 @@ public class Task
     public void SoftDelete()
     {
         IsDeleted = true;
+    }
+
+    public void AddTaskCode(string code)
+    {
+        if (IsDeleted)
+            throw new InvalidOperationException("Cannot modify deleted task.");
+
+        if (string.IsNullOrWhiteSpace(code))
+            throw new ArgumentException("Task code cannot be empty.");
+
+        TaskCode = code;
     }
 }

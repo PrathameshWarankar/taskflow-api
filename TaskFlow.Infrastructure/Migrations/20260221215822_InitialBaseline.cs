@@ -5,7 +5,7 @@
 namespace TaskFlow.Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialCreate : Migration
+    public partial class InitialBaseline : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -22,6 +22,19 @@ namespace TaskFlow.Infrastructure.Migrations
                 {
                     table.PrimaryKey("PK_Organizations", x => x.Id);
                     table.UniqueConstraint("AK_Organizations_TenantId", x => x.TenantId);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "TeamRoles",
+                columns: table => new
+                {
+                    Id = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    TenantId = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Role = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_TeamRoles", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -54,6 +67,7 @@ namespace TaskFlow.Infrastructure.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Users", x => x.Id);
+                    table.UniqueConstraint("AK_Users_UserId", x => x.UserId);
                     table.ForeignKey(
                         name: "FK_Users_Organizations_TenantId",
                         column: x => x.TenantId,
@@ -69,7 +83,7 @@ namespace TaskFlow.Infrastructure.Migrations
                     Id = table.Column<string>(type: "nvarchar(450)", nullable: false),
                     ProjectId = table.Column<string>(type: "nvarchar(450)", nullable: false),
                     UserId = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                    JobRole = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    TeamRole = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -84,7 +98,7 @@ namespace TaskFlow.Infrastructure.Migrations
                         name: "FK_ProjectMembers_Users_UserId",
                         column: x => x.UserId,
                         principalTable: "Users",
-                        principalColumn: "Id",
+                        principalColumn: "UserId",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -93,7 +107,8 @@ namespace TaskFlow.Infrastructure.Migrations
                 columns: table => new
                 {
                     UserId = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    FirstName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    LastName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Email = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
@@ -103,7 +118,7 @@ namespace TaskFlow.Infrastructure.Migrations
                         name: "FK_UserProfiles_Users_UserId",
                         column: x => x.UserId,
                         principalTable: "Users",
-                        principalColumn: "Id",
+                        principalColumn: "UserId",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -121,7 +136,7 @@ namespace TaskFlow.Infrastructure.Migrations
                         name: "FK_UserRoles_Users_UserId",
                         column: x => x.UserId,
                         principalTable: "Users",
-                        principalColumn: "Id",
+                        principalColumn: "UserId",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -151,12 +166,6 @@ namespace TaskFlow.Infrastructure.Migrations
                 name: "IX_Users_TenantId",
                 table: "Users",
                 column: "TenantId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Users_UserId",
-                table: "Users",
-                column: "UserId",
-                unique: true);
         }
 
         /// <inheritdoc />
@@ -164,6 +173,9 @@ namespace TaskFlow.Infrastructure.Migrations
         {
             migrationBuilder.DropTable(
                 name: "ProjectMembers");
+
+            migrationBuilder.DropTable(
+                name: "TeamRoles");
 
             migrationBuilder.DropTable(
                 name: "UserProfiles");
