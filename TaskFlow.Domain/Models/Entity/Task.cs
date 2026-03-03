@@ -6,7 +6,7 @@ public class Task
 {
     public int Id { get; init; }
 
-    public string TaskCode { get; private set; }
+    public string? TaskCode { get; private set; }
 
     public string Title { get; private set; }
 
@@ -26,11 +26,11 @@ public class Task
 
     public bool IsDeleted { get; private set; }
 
-    public required string TeamRole { get; set; } 
+    public string? TeamRole { get; private set; } 
 
     private Task() { } 
 
-    public Task(string id, string title, string assigneeId, string projectId)
+    public Task(string title, string assigneeId, string projectId)
     {
         if (string.IsNullOrWhiteSpace(title))
             throw new ArgumentException("Title cannot be empty.");
@@ -147,5 +147,16 @@ public class Task
             throw new ArgumentException("Task code cannot be empty.");
 
         TaskCode = code;
+    }
+
+    public void AddTeamRole(string role)
+    {
+        if (IsDeleted)
+            throw new InvalidOperationException("Cannot modify deleted task.");
+
+        if (string.IsNullOrWhiteSpace(role))
+            throw new ArgumentException("Team role cannot be empty.");
+
+        TeamRole = role;
     }
 }
