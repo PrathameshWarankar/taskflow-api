@@ -37,17 +37,6 @@ public class TaskService : ITaskService
             newTask.AddTaskCode("TASK-" + newTask.Id);
             await _context.SaveChangesAsync();
 
-            var teamRole = _context.ProjectMembers
-                .Where(pm => pm.ProjectId == projectId && pm.UserId == assigneeId)
-                .Select(pm => pm.TeamRole)
-                .FirstOrDefault();
-
-            if (teamRole != null)
-            {
-                newTask.AddTeamRole(teamRole);
-                await _context.SaveChangesAsync();
-            }
-
             return new TaskFlowResponse
             {
                 IsSuccess = true,

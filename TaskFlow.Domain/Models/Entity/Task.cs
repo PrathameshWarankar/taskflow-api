@@ -148,15 +148,4 @@ public class Task
 
         TaskCode = code;
     }
-
-    public void AddTeamRole(string role)
-    {
-        if (IsDeleted)
-            throw new InvalidOperationException("Cannot modify deleted task.");
-
-        if (string.IsNullOrWhiteSpace(role))
-            throw new ArgumentException("Team role cannot be empty.");
-
-        TeamRole = role;
-    }
 }

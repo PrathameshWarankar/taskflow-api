@@ -160,10 +160,9 @@ public class BoardController : ControllerBase
     public async Task<IEnumerable<GetApiResponse>> GetFilterValues()
     {
         var projects = await AllProjects();
-        var teamRoles = await AllTeamRoles();
         var assignees = await AllUsers();
 
-        return new List<GetApiResponse> { projects, teamRoles, assignees };
+        return new List<GetApiResponse> { projects, assignees };
     }
 
     [HttpPost("FilterResult")]
@@ -173,11 +172,7 @@ public class BoardController : ControllerBase
         {
             var result = await _boardService.FilterResult(filterRequest);
 
-            return new FilterResponse
-            {
-                IsSuccess = true,
-                Tasks = result.Tasks
-            };
+            return result;
         }
         catch (Exception ex)
         {

@@ -21,12 +21,9 @@ public class TaskController : ControllerBase
     {
         try
         {
-            await _taskService.CreateTask(request);
+            var result = await _taskService.CreateTask(request);
 
-            return new TaskFlowResponse
-            {
-                IsSuccess = true,
-            };
+            return result;
         }
         catch (Exception ex)
         {

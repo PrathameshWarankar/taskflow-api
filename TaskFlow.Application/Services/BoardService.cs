@@ -180,10 +180,17 @@ public class BoardService : IBoardService
         {
             var result = await _context.Tasks.Where(
                 t => (string.IsNullOrEmpty(request.Project) || t.ProjectId == Regex.Match(request.Project, @"\(([^)]+)\)").Groups[1].Value) &&
-                     (string.IsNullOrEmpty(request.TeamRole) || t.TeamRole == request.TeamRole) &&
+                     (string.IsNullOrEmpty(request.Priority) || t.Priority == Enum.Parse<Priority>(request.Priority)) &&
                      (string.IsNullOrEmpty(request.Assignee) || t.AssigneeId == Regex.Match(request.Assignee, @"\(([^)]+)\)").Groups[1].Value) &&
                      (string.IsNullOrEmpty(request.Status) || t.Status == Enum.Parse<Status>(request.Status))
                 ).ToListAsync();
+
+            foreach (var task in result)
+            {
+                var assignee = _context.UserProfiles.Where(u => u.UserId == task.AssigneeId).Select(u => u.FirstName + " " + u.LastName).First();
+
+                task.AssignTo(assignee);
+            }
 
             return new FilterResponse
             {
