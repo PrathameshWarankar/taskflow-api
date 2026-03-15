@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using TaskFlow.Application.Interfaces;
 using TaskFlow.Domain.Models;
 
@@ -30,6 +29,27 @@ public class TaskController : ControllerBase
             Console.WriteLine($"An error occurred in CreateTask: {ex.Message}");
 
             return new TaskFlowResponse
+            {
+                IsSuccess = false,
+                Message = "An error occurred while processing the request. " + ex.Message
+            };
+        }
+    }
+
+    [HttpGet("TaskById/{id}")]
+    public async Task<GetTaskByIdResponse> GetTaskById(string id)
+    {
+        try
+        {
+            var result = await _taskService.GetTaskById(id);
+
+            return result;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"An error occurred in GetTaskById: {ex.Message}");
+
+            return new GetTaskByIdResponse
             {
                 IsSuccess = false,
                 Message = "An error occurred while processing the request. " + ex.Message

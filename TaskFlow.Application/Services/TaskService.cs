@@ -1,4 +1,5 @@
-﻿using System.Text.RegularExpressions;
+﻿using Microsoft.EntityFrameworkCore;
+using System.Text.RegularExpressions;
 using TaskFlow.Application.Interfaces;
 using TaskFlow.Domain.Enums;
 using TaskFlow.Domain.Models;
@@ -51,5 +52,58 @@ public class TaskService : ITaskService
                 Message = $"Error creating task: {ex.Message}"
             };
         }
+    }
+
+    public async Task<GetTaskByIdResponse> GetTaskById(string id)
+    {
+        try
+        {
+            var task = await _context.Tasks.Where(t => t.TaskCode == id).FirstOrDefaultAsync();
+
+            if (task == null)
+            {
+                return new GetTaskByIdResponse
+                {
+                    IsSuccess = false,
+                    Message = "Task not found"
+                };
+            }
+
+            var response = await CreateResponse(task);
+
+            return new GetTaskByIdResponse
+            {
+                IsSuccess = true,
+                Message = "Task retrieved successfully",
+                Response = response
+            };
+        }
+        catch (Exception ex)
+        {
+            return new GetTaskByIdResponse
+            {
+                IsSuccess = false,
+                Message = $"Error retrieving task: {ex.Message}"
+            };
+        }
+    }
+
+    private async Task<Task> CreateResponse(Task task)
+    {
+        var assignee = await _context.UserProfiles.FindAsync(task.AssigneeId);
+        var project = await _context.Projects.FindAsync(task.ProjectId);
+
+        var newAssignee = assignee?.FirstName + " " + assignee?.LastName + " " + "(" + task.AssigneeId + ")";
+        var newProject = project?.Name ?? "Unknown";
+
+        var newTask = new Task(task.Title, newAssignee, newProject);
+        newTask.ChangeDescription(task.Description);
+        newTask.ChangePriority(task.Priority);
+        newTask.ChangeEndDate(task.EndDate.Value);
+        newTask.ChangeStartDate(task.StartDate.Value);
+        newTask.AddTaskCode(task.TaskCode);
+        newTask.ChangeStatus(task.Status);
+
+        return newTask;
     }
 }
