@@ -45,7 +45,7 @@ public class TaskFlowDbContext : DbContext
                   .WithMany()
                   .HasForeignKey(u => u.TenantId)
                   .HasPrincipalKey(o => o.TenantId)
-                  .OnDelete(DeleteBehavior.Restrict); 
+                  .OnDelete(DeleteBehavior.Restrict);
         });
 
         modelBuilder.Entity<UserProfile>(entity =>
@@ -121,7 +121,7 @@ public class TaskFlowDbContext : DbContext
 
             entity.Property(t => t.Status)
                   .IsRequired()
-                  .HasConversion<string>();  
+                  .HasConversion<string>();
 
             entity.Property(t => t.Priority)
                   .IsRequired()
