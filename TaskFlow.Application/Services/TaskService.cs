@@ -88,12 +88,47 @@ public class TaskService : ITaskService
         }
     }
 
+    public async Task<TaskFlowResponse> UpdateStatus(UpdateTaskRequest request)
+    {
+        try
+        {
+            var task = await _context.Tasks.Where(t => t.TaskCode == request.TaskCode).FirstOrDefaultAsync();
+
+            if(task == null)
+            {
+                return new TaskFlowResponse
+                {
+                    IsSuccess = false,
+                    Message = "Task not found"
+                };
+            }
+
+            task.ChangeStatus(Enum.Parse<Status>(request.NewValue, true));
+            await _context.SaveChangesAsync();
+
+            return new TaskFlowResponse
+            {
+                IsSuccess = true,
+                Message = "Task status updated successfully"
+            };
+        }
+        catch (Exception ex)
+        {
+            return new TaskFlowResponse
+            {
+                IsSuccess = false,
+                Message = $"Error updating task status: {ex.Message}"
+            };
+        }
+    }
+
     private async Task<Task> CreateResponse(Task task)
     {
         var assignee = await _context.UserProfiles.FindAsync(task.AssigneeId);
         var project = await _context.Projects.FindAsync(task.ProjectId);
 
-        var newAssignee = assignee?.FirstName + " " + assignee?.LastName + " " + "(" + task.AssigneeId + ")";
+        //var newAssignee = assignee?.FirstName + " " + assignee?.LastName + " " + "(" + task.AssigneeId + ")"; // in case assignee can be updated in UI
+        var newAssignee = assignee?.FirstName + " " + assignee?.LastName;
         var newProject = project?.Name ?? "Unknown";
 
         var newTask = new Task(task.Title, newAssignee, newProject);

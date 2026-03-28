@@ -88,6 +88,8 @@ app.UseHttpsRedirection();
 
 app.UseCors("AllowAngularApp");
 
+app.UseAuthentication();
+
 app.UseAuthorization();
 
 app.MapControllers();

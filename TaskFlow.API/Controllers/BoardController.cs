@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using TaskFlow.Application.Interfaces;
 using TaskFlow.Domain.Models;
 
@@ -6,6 +7,7 @@ namespace TaskFlow.API.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
+[Authorize]
 public class BoardController : ControllerBase
 {
     private readonly IBoardService _boardService;
