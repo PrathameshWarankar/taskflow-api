@@ -1,4 +1,5 @@
-﻿using TaskFlow.Application.Interfaces;
+﻿using Microsoft.EntityFrameworkCore;
+using TaskFlow.Application.Interfaces;
 using TaskFlow.Domain.Models.Entity;
 using TaskFlow.Infrastructure.Data;
 using Task = System.Threading.Tasks.Task;
@@ -24,7 +25,7 @@ public class LoginService : ILoginService
     {
         try
         {
-            var existingUser = _context.Users.FirstOrDefault(u => u.UserId == objectId);
+            var existingUser = await _context.Users.FirstOrDefaultAsync(u => u.UserId == objectId);
 
             if (existingUser == null)
             {

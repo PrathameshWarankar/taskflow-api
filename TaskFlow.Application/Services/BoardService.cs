@@ -73,7 +73,7 @@ public class BoardService : IBoardService
             {
                 projectDetails.TeamRole = request.TeamRole;
 
-                _context.SaveChanges();
+                await _context.SaveChangesAsync();
             }
             else
             {
@@ -86,7 +86,7 @@ public class BoardService : IBoardService
                 };
 
                 _context.ProjectMembers.Add(newEntry);
-                _context.SaveChanges();
+                await _context.SaveChangesAsync();
             }
         }
         catch (Exception ex)
@@ -187,7 +187,7 @@ public class BoardService : IBoardService
 
             foreach (var task in result)
             {
-                var assignee = _context.UserProfiles.Where(u => u.UserId == task.AssigneeId).Select(u => u.FirstName + " " + u.LastName).First();
+                var assignee = await _context.UserProfiles.Where(u => u.UserId == task.AssigneeId).Select(u => u.FirstName + " " + u.LastName).FirstAsync();
 
                 task.AssignTo(assignee);
             }
