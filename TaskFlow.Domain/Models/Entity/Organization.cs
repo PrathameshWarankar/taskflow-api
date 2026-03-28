@@ -10,4 +10,3 @@ public class Organization
 
     public required string Name { get; set; }
 }
-

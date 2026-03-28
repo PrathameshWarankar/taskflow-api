@@ -10,4 +10,3 @@ public class UserProfile
 
     public required string Email { get; set; }
 }
-

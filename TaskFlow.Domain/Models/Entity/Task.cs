@@ -26,9 +26,9 @@ public class Task
 
     public bool IsDeleted { get; private set; }
 
-    public string? TeamRole { get; private set; } 
+    public string? TeamRole { get; private set; }
 
-    private Task() { } 
+    private Task() { }
 
     public Task(string title, string assigneeId, string projectId)
     {

@@ -6,7 +6,7 @@ public class CreateTaskRequest
 
     public required string Description { get; set; }
 
-    public  required string Assignee { get; set; }
+    public required string Assignee { get; set; }
 
     public required string Status { get; set; }
 
