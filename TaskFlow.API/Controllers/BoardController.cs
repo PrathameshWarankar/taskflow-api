@@ -25,17 +25,10 @@ public class BoardController : ControllerBase
             var user = HttpContext.User;
             var tenantId = User.FindFirst("http://schemas.microsoft.com/identity/claims/tenantid")?.Value ?? string.Empty;
 
-            await _boardService.AddProject(projectName, tenantId);
-
-            return new TaskFlowResponse
-            {
-                IsSuccess = true,
-            };
+            return await _boardService.AddProject(projectName, tenantId);
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"An error occurred in AddProject: {ex.Message}");
-
             return new TaskFlowResponse
             {
                 IsSuccess = false,
@@ -52,17 +45,10 @@ public class BoardController : ControllerBase
             var user = HttpContext.User;
             var tenantId = User.FindFirst("http://schemas.microsoft.com/identity/claims/tenantid")?.Value ?? string.Empty;
 
-            await _boardService.AddTeamRole(teamRole, tenantId);
-
-            return new TaskFlowResponse
-            {
-                IsSuccess = true,
-            };
+            return await _boardService.AddTeamRole(teamRole, tenantId);
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"An error occurred in AddTeamRole: {ex.Message}");
-
             return new TaskFlowResponse
             {
                 IsSuccess = false,
@@ -76,17 +62,10 @@ public class BoardController : ControllerBase
     {
         try
         {
-            await _boardService.UpsertMemberDetails(request);
-
-            return new TaskFlowResponse
-            {
-                IsSuccess = true,
-            };
+            return await _boardService.UpsertMemberDetails(request);
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"An error occurred in ManageMembers: {ex.Message}");
-
             return new TaskFlowResponse
             {
                 IsSuccess = false,
@@ -100,14 +79,10 @@ public class BoardController : ControllerBase
     {
         try
         {
-            var result = await _boardService.AllUsers();
-
-            return result;
+            return await _boardService.AllUsers();
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"An error occurred in AllUsers: {ex.Message}");
-
             return new GetApiResponse
             {
                 IsSuccess = false,
@@ -121,14 +96,10 @@ public class BoardController : ControllerBase
     {
         try
         {
-            var result = await _boardService.AllProjects();
-
-            return result;
+            return await _boardService.AllProjects();
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"An error occurred in AllProjects: {ex.Message}");
-
             return new GetApiResponse
             {
                 IsSuccess = false,
@@ -142,14 +113,10 @@ public class BoardController : ControllerBase
     {
         try
         {
-            var result = await _boardService.AllTeamRoles();
-
-            return result;
+            return await _boardService.AllTeamRoles();
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"An error occurred in AllTeamRoles: {ex.Message}");
-
             return new GetApiResponse
             {
                 IsSuccess = false,
@@ -172,14 +139,10 @@ public class BoardController : ControllerBase
     {
         try
         {
-            var result = await _boardService.FilterResult(filterRequest);
-
-            return result;
+            return await _boardService.FilterResult(filterRequest);
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"An error occurred in FilterResult: {ex.Message}");
-
             return new FilterResponse
             {
                 IsSuccess = false,

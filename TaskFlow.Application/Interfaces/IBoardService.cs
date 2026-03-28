@@ -1,15 +1,14 @@
 ﻿using TaskFlow.Domain.Models;
-using Task = System.Threading.Tasks.Task;
 
 namespace TaskFlow.Application.Interfaces;
 
 public interface IBoardService
 {
-    Task AddProject(string projectName, string tenantId);
+    Task<TaskFlowResponse> AddProject(string projectName, string tenantId);
 
-    Task AddTeamRole(string teamRole, string tenantId);
+    Task<TaskFlowResponse> AddTeamRole(string teamRole, string tenantId);
 
-    Task UpsertMemberDetails(ManageMemberRequest request);
+    Task<TaskFlowResponse> UpsertMemberDetails(ManageMemberRequest request);
 
     Task<GetApiResponse> AllUsers();
 

@@ -22,14 +22,10 @@ public class TaskController : ControllerBase
     {
         try
         {
-            var result = await _taskService.CreateTask(request);
-
-            return result;
+            return await _taskService.CreateTask(request);
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"An error occurred in CreateTask: {ex.Message}");
-
             return new TaskFlowResponse
             {
                 IsSuccess = false,
@@ -43,14 +39,10 @@ public class TaskController : ControllerBase
     {
         try
         {
-            var result = await _taskService.GetTaskById(id);
-
-            return result;
+            return await _taskService.GetTaskById(id);
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"An error occurred in GetTaskById: {ex.Message}");
-
             return new GetTaskByIdResponse
             {
                 IsSuccess = false,
@@ -68,8 +60,6 @@ public class TaskController : ControllerBase
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"An error occurred in UpdateStatus: {ex.Message}");
-
             return new TaskFlowResponse
             {
                 IsSuccess = false,

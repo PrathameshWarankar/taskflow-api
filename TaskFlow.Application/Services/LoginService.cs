@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using TaskFlow.Application.Interfaces;
+using TaskFlow.Domain.Models;
 using TaskFlow.Domain.Models.Entity;
 using TaskFlow.Infrastructure.Data;
 using Task = System.Threading.Tasks.Task;
@@ -15,7 +16,7 @@ public class LoginService : ILoginService
         _context = context;
     }
 
-    public async Task AddUserIfNotExistsAsync(
+    public async Task<TaskFlowResponse> AddUserIfNotExistsAsync(
         string? objectId, 
         string? firstName,
         string? lastName, 
@@ -37,15 +38,24 @@ public class LoginService : ILoginService
 
                 await _context.SaveChangesAsync();
             }
+
+            return new TaskFlowResponse
+            {
+                IsSuccess = true,
+                Message = existingUser == null ? "User details added successfully." : "User already exists."
+            };
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"An error occurred while adding user: {ex.Message}");
-            throw; // Re-throw the exception after logging it
+            return new TaskFlowResponse
+            {
+                IsSuccess = false,
+                Message = $"Error adding user details: {ex.Message}"
+            };
         }
     }
 
-    public void AddDataToUserTable(string userId, string tenantId)
+    private void AddDataToUserTable(string userId, string tenantId)
     {
         var newUser = new User
         {
@@ -57,7 +67,7 @@ public class LoginService : ILoginService
         _context.Users.Add(newUser);
     }
 
-    public void AddDataToUserProfileTable(
+    private void AddDataToUserProfileTable(
         string userId,
         string fname, 
         string lname, 
@@ -74,7 +84,7 @@ public class LoginService : ILoginService
         _context.UserProfiles.Add(newUserProfile);
     }
 
-    public void AddDataToUserRoleTable(string userId, string role)
+    private void AddDataToUserRoleTable(string userId, string role)
     {
         var newUserRole = new UserRole
         {

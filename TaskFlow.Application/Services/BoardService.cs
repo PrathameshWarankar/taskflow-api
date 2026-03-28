@@ -5,7 +5,6 @@ using TaskFlow.Domain.Enums;
 using TaskFlow.Domain.Models;
 using TaskFlow.Domain.Models.Entity;
 using TaskFlow.Infrastructure.Data;
-using Task = System.Threading.Tasks.Task;
 
 namespace TaskFlow.Application.Services;
 
@@ -18,7 +17,7 @@ public class BoardService : IBoardService
         _context = context;
     }
 
-    public async Task AddProject(string projectName, string tenantId)
+    public async Task<TaskFlowResponse> AddProject(string projectName, string tenantId)
     {
         try
         {
@@ -31,15 +30,24 @@ public class BoardService : IBoardService
 
             _context.Projects.Add(newProject);
             await _context.SaveChangesAsync();
+
+            return new TaskFlowResponse
+            {
+                IsSuccess = true,
+                Message = "Project added successfully."
+            };
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"An error occurred while adding project: {ex.Message}");
-            throw;
+            return new TaskFlowResponse
+            {
+                IsSuccess = false,
+                Message = $"Error adding project: {ex.Message}"
+            };
         }
     }
 
-    public async Task AddTeamRole(string teamRole, string tenantId)
+    public async Task<TaskFlowResponse> AddTeamRole(string teamRole, string tenantId)
     {
         try
         {
@@ -52,15 +60,24 @@ public class BoardService : IBoardService
 
             _context.TeamRoles.Add(newTeamRole);
             await _context.SaveChangesAsync();
+
+            return new TaskFlowResponse
+            {
+                IsSuccess = true,
+                Message = "Team role added successfully."
+            };
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"An error occurred while adding team role: {ex.Message}");
-            throw;
+            return new TaskFlowResponse
+            {
+                IsSuccess = false,
+                Message = $"Error adding team role: {ex.Message}"
+            };
         }
     }
 
-    public async Task UpsertMemberDetails(ManageMemberRequest request)
+    public async Task<TaskFlowResponse> UpsertMemberDetails(ManageMemberRequest request)
     {
         try 
         { 
@@ -88,11 +105,21 @@ public class BoardService : IBoardService
                 _context.ProjectMembers.Add(newEntry);
                 await _context.SaveChangesAsync();
             }
+
+            return new TaskFlowResponse
+            {
+                IsSuccess = true,
+                Message = "Member details updated successfully."
+            };
+
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"An error occurred while upserting member details: {ex.Message}");
-            throw;
+            return new TaskFlowResponse
+            {
+                IsSuccess = false,
+                Message = $"Error updating member details: {ex.Message}"
+            };
         }
     }
 

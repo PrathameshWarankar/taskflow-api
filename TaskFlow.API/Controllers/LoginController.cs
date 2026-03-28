@@ -31,17 +31,10 @@ public class LoginController : ControllerBase
             var tenantId = User.FindFirst("http://schemas.microsoft.com/identity/claims/tenantid")?.Value;
             var role = User.FindFirst("http://schemas.microsoft.com/ws/2008/06/identity/claims/role")?.Value;
 
-            await _loginService.AddUserIfNotExistsAsync(objectId, firstName, lastName, email, tenantId, role);
-
-            return new TaskFlowResponse
-            {
-                IsSuccess = true,
-            };
+            return await _loginService.AddUserIfNotExistsAsync(objectId, firstName, lastName, email, tenantId, role);
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"An error occurred in AddUserDetailsIfNotExists: {ex.Message}");
-            
             return new TaskFlowResponse
             {
                 IsSuccess = false,
