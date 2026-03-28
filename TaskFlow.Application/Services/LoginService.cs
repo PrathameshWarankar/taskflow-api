@@ -3,7 +3,6 @@ using TaskFlow.Application.Interfaces;
 using TaskFlow.Domain.Models;
 using TaskFlow.Domain.Models.Entity;
 using TaskFlow.Infrastructure.Data;
-using Task = System.Threading.Tasks.Task;
 
 namespace TaskFlow.Application.Services;
 
@@ -17,12 +16,13 @@ public class LoginService : ILoginService
     }
 
     public async Task<TaskFlowResponse> AddUserIfNotExistsAsync(
-        string? objectId, 
+        string? objectId,
         string? firstName,
-        string? lastName, 
-        string? email, 
-        string? tenantId, 
-        string? role)
+        string? lastName,
+        string? email,
+        string? tenantId,
+        string? role
+    )
     {
         try
         {
@@ -69,8 +69,8 @@ public class LoginService : ILoginService
 
     private void AddDataToUserProfileTable(
         string userId,
-        string fname, 
-        string lname, 
+        string fname,
+        string lname,
         string email)
     {
         var newUserProfile = new UserProfile

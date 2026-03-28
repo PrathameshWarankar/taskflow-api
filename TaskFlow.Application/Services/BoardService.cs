@@ -79,8 +79,8 @@ public class BoardService : IBoardService
 
     public async Task<TaskFlowResponse> UpsertMemberDetails(ManageMemberRequest request)
     {
-        try 
-        { 
+        try
+        {
             var userId = Regex.Match(request.UserName, @"\(([^)]+)\)").Groups[1].Value;
             var projectId = Regex.Match(request.ProjectName, @"\(([^)]+)\)").Groups[1].Value;
 
@@ -128,7 +128,7 @@ public class BoardService : IBoardService
         try
         {
             var getAllUsername = await _context.UserProfiles
-                                     .Select(u => u.FirstName + " " + u.LastName + " (" + u.UserId  + ")")
+                                     .Select(u => u.FirstName + " " + u.LastName + " (" + u.UserId + ")")
                                      .ToListAsync();
 
             return new GetApiResponse
@@ -140,7 +140,6 @@ public class BoardService : IBoardService
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"An error occurred while retrieving users: {ex.Message}");
             return new GetApiResponse
             {
                 IsSuccess = false,
@@ -166,7 +165,6 @@ public class BoardService : IBoardService
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"An error occurred while retrieving projects: {ex.Message}");
             return new GetApiResponse
             {
                 IsSuccess = false,
@@ -192,7 +190,6 @@ public class BoardService : IBoardService
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"An error occurred while retrieving team roles: {ex.Message}");
             return new GetApiResponse
             {
                 IsSuccess = false,
@@ -228,7 +225,6 @@ public class BoardService : IBoardService
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"An error occurred while filtering tasks: {ex.Message}");
             return new FilterResponse
             {
                 IsSuccess = false,

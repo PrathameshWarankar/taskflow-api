@@ -94,7 +94,7 @@ public class TaskService : ITaskService
         {
             var task = await _context.Tasks.Where(t => t.TaskCode == request.TaskCode).FirstOrDefaultAsync();
 
-            if(task == null)
+            if (task == null)
             {
                 return new TaskFlowResponse
                 {
