@@ -143,7 +143,7 @@ public class BoardService : IBoardService
             return new GetApiResponse
             {
                 IsSuccess = false,
-                Message = "An error occurred while retrieving users."
+                Message = $"An error occurred while retrieving users - {ex.Message}"
             };
         }
     }
@@ -168,7 +168,7 @@ public class BoardService : IBoardService
             return new GetApiResponse
             {
                 IsSuccess = false,
-                Message = "An error occurred while retrieving projects."
+                Message = $"An error occurred while retrieving projects - {ex.Message}"
             };
         }
     }
@@ -193,7 +193,7 @@ public class BoardService : IBoardService
             return new GetApiResponse
             {
                 IsSuccess = false,
-                Message = "An error occurred while retrieving team roles."
+                Message = $"An error occurred while retrieving team roles - {ex.Message}"
             };
         }
     }
@@ -228,7 +228,7 @@ public class BoardService : IBoardService
             return new FilterResponse
             {
                 IsSuccess = false,
-                Message = "An error occurred while filtering tasks."
+                Message = $"An error occurred while filtering tasks - {ex.Message}"
             };
         }
     }

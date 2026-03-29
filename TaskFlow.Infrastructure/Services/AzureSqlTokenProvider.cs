@@ -24,6 +24,6 @@ public class AzureSqlTokenProvider
             var token = _credential.GetToken(tokenRequestContext, CancellationToken.None);
 
             return token.Token;
-        });
+        }) ?? string.Empty;
     }
 }

@@ -8,17 +8,17 @@ public class Task
 
     public string? TaskCode { get; private set; }
 
-    public string Title { get; private set; }
+    public string Title { get; private set; } = string.Empty;
 
-    public string Description { get; private set; }
+    public string Description { get; private set; } = string.Empty;
 
     public Status Status { get; private set; }
 
     public Priority Priority { get; private set; }
 
-    public string AssigneeId { get; private set; }
+    public string AssigneeId { get; private set; } = string.Empty;
 
-    public string ProjectId { get; private set; }
+    public string ProjectId { get; private set; } = string.Empty;
 
     public DateOnly? StartDate { get; private set; }
 

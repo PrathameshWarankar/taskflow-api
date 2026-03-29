@@ -136,7 +136,7 @@ public class TaskService : ITaskService
         newTask.ChangePriority(task.Priority);
         newTask.ChangeEndDate(task.EndDate.Value);
         newTask.ChangeStartDate(task.StartDate.Value);
-        newTask.AddTaskCode(task.TaskCode);
+        newTask.AddTaskCode(task.TaskCode!);
         newTask.ChangeStatus(task.Status);
 
         return newTask;

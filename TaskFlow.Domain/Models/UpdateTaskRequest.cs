@@ -2,7 +2,7 @@
 
 public class UpdateTaskRequest
 {
-    public string NewValue { get; set; }
+    public string NewValue { get; set; } = string.Empty;
 
-    public string TaskCode { get; set; }
+    public string TaskCode { get; set; } = string.Empty;
 }

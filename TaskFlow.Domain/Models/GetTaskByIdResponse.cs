@@ -4,5 +4,5 @@ namespace TaskFlow.Domain.Models;
 
 public class GetTaskByIdResponse : TaskFlowResponse
 {
-    public Task Response { get; set; }
+    public Task Response { get; set; } 
 }
