@@ -41,6 +41,6 @@ steps:
 - task: AzureWebApp@1
   inputs:
     azureSubscription: 'taskflow-service-connection'  
-    appName: 'taskflow'    
+    appName: 'taskflow-backend'    
     appType: 'webApp' 
     package: '$(Build.ArtifactStagingDirectory)/**/*.zip'
