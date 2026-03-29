@@ -69,7 +69,7 @@ builder.Services.AddCors(options =>
     options.AddPolicy("AllowAngularApp", policy =>
     {
         policy
-            .WithOrigins("https://green-flower-0d37b0600.2.azurestaticapps.net")
+            .WithOrigins("https://taskflow-ui.web.app")
             .AllowAnyHeader()
             .AllowAnyMethod()
             .AllowCredentials();
